@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookADoctor — Doctor Admin Panel (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c84b6f3cfdd66d51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-primary': '#0EA5E9',
+        'on-sky-primary': '#0F172A',
+        'sky-action': '#0369A1',
+        'on-sky-action': '#FFFFFF',
+        'sky-tint': '#E0F2FE',
+        'on-sky-tint': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'sky-border': '#BAE6FD',
+        'status-available-bg': '#DCFCE7',
+        'status-available-fg': '#15803D',
+        'status-pending-bg': '#FEF3C7',
+        'status-pending-fg': '#B45309',
+        'status-cancelled-bg': '#FEE2E2',
+        'status-cancelled-fg': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-sky-tint/40 text-on-surface font-body antialiased min-h-screen flex flex-col md:flex-row">
+
+  <!-- Left Sidebar Navigation -->
+  <aside class="w-full md:w-64 bg-surface border-b md:border-b-0 md:border-r border-sky-border md:min-h-screen flex flex-col justify-between shrink-0">
+    <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Brand -->
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded-md bg-sky-primary text-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">medical_services</span>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">BookADoctor</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action">Doctor Admin</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Links -->
+      <nav aria-label="Doctor Admin Navigation" class="flex flex-row md:flex-col gap-gutter-xs overflow-x-auto">
+        <button type="button" onclick="showAdminView(&#39;dashboard&#39;)" data-nav="dashboard" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg text-left">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </button>
+        <button type="button" onclick="showAdminView(&#39;patients&#39;)" data-nav="patients" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface text-on-surface hover:bg-sky-tint font-label text-label-lg text-left">
+          <span class="material-symbols-outlined text-[20px] text-sky-primary" aria-hidden="true">groups</span>
+          <span data-design-text-token="label-lg">Patients</span>
+        </button>
+        <button type="button" onclick="showAdminView(&#39;profile&#39;)" data-nav="profile" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface text-on-surface hover:bg-sky-tint font-label text-label-lg text-left">
+          <span class="material-symbols-outlined text-[20px] text-sky-primary" aria-hidden="true">edit_note</span>
+          <span data-design-text-token="label-lg">Edit Profile</span>
+        </button>
+        <button type="button" onclick="showAdminView(&#39;login&#39;)" data-nav="login" class="admin-nav-btn shrink-0 flex items-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface text-on-surface hover:bg-sky-tint font-label text-label-lg text-left">
+          <span class="material-symbols-outlined text-[20px] text-sky-primary" aria-hidden="true">login</span>
+          <span data-design-text-token="label-lg">Doctor Login</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Doctor Badge Footer -->
+    <div class="hidden md:flex items-center gap-gutter-sm p-gutter-lg border-t border-sky-border bg-sky-tint/40">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDefHBL9sXwSoFkE3P-VTRzVEm2l1ECdetsrmtxSVys5fEwIWGOM2OBqo7hTmyy5_0GtK7ruQxhV_NAgPEonA6DpEbGiWonwF_BAC7_uaQFCcPAt1GtjvB1HIESeOWkjMBoOzwB8kh9A9KYQlFgejEMgs2-DPVQd9ewqb13p5YfaizM8SWFg60IknyWQafTjqOqJKDq9VTEagnGrleWcReketH4zYSzeelz82Sq1MZr5T8ea-AMQQ" alt="Dr. Ananya Sharma" class="w-10 h-10 rounded-full object-cover object-top border border-sky-border shrink-0" data-stitch-original-src="343c3be646960ab5===../../images/doctor_ananya.jpg">
+      <div class="flex flex-col min-w-0">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Dr. Ananya Sharma</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action tabular-nums">DOC-1042</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg min-w-0">
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="admin-view flex flex-col gap-gutter-lg">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Clinic Dashboard</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dr. Ananya Sharma · CarePlus Polyclinic, Indiranagar · Thu, 24 Dec 2026</p>
+        </div>
+        <button type="button" onclick="showAdminView(&#39;patients&#39;)" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+          <span data-design-text-token="label-lg">View All Patients</span>
+        </button>
+      </header>
+
+      <!-- 3 KPI Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <article class="bg-surface border border-sky-border rounded-md p-gutter-lg shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Today&#39;s Appointments</span>
+            <span class="w-10 h-10 rounded-md bg-sky-tint text-sky-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_today</span>
+            </span>
+          </div>
+          <span data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">14</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action">10 completed · 4 upcoming</span>
+        </article>
+
+        <article class="bg-surface border border-sky-border rounded-md p-gutter-lg shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Today&#39;s Collections</span>
+            <span class="w-10 h-10 rounded-md bg-status-available-bg text-status-available-fg flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">payments</span>
+            </span>
+          </div>
+          <span id="kpi-collections" data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">₹5,500</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-status-available-fg">Paid online &amp; at clinic</span>
+        </article>
+
+        <article class="bg-surface border border-sky-border rounded-md p-gutter-lg shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Unpaid Amount</span>
+            <span class="w-10 h-10 rounded-md bg-status-cancelled-bg text-status-cancelled-fg flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pending_actions</span>
+            </span>
+          </div>
+          <span id="kpi-unpaid" data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">₹1,500</span>
+          <span id="kpi-unpaid-count" data-design-text-token="label-sm" class="font-label text-label-sm text-status-cancelled-fg">3 patients due at clinic</span>
+        </article>
+      </div>
+
+      <!-- Recent Today Queue -->
+      <section class="bg-surface border border-sky-border rounded-md p-gutter-lg shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Today&#39;s Patient Queue</h2>
+          <button type="button" onclick="showAdminView(&#39;patients&#39;)" class="font-label text-label-lg text-sky-action hover:underline">Manage All</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded border border-sky-border bg-sky-tint/40 flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface block">Aarav Mehta</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">10:00 AM · ₹500</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Paid</span>
+          </div>
+          <div class="p-gutter-md rounded border border-sky-border bg-sky-tint/40 flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface block">Meera Mehta</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">10:30 AM · ₹500</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-cancelled-bg text-status-cancelled-fg px-gutter-sm py-gutter-xs rounded-full">Unpaid</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: PATIENTS TABLE -->
+    <section id="view-patients" hidden class="admin-view flex flex-col gap-gutter-lg">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Patients &amp; Appointments</h1>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="flex items-center min-h-[44px] bg-surface border border-sky-border rounded px-gutter-md gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">search</span>
+            <input id="admin-pat-search" type="search" placeholder="Search name or mobile" oninput="filterAdminPatients()" class="bg-transparent border-0 p-0 font-body text-body-md text-on-surface focus:ring-0">
+          </div>
+          <div class="inline-flex bg-sky-tint p-gutter-xs rounded border border-sky-border gap-gutter-xs">
+            <button type="button" onclick="setAdminFilter(&#39;all&#39;, this)" class="admin-filter-btn min-h-[36px] px-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-sm">All</button>
+            <button type="button" onclick="setAdminFilter(&#39;Paid&#39;, this)" class="admin-filter-btn min-h-[36px] px-gutter-sm rounded bg-surface text-on-surface font-label text-label-sm">Paid</button>
+            <button type="button" onclick="setAdminFilter(&#39;Unpaid&#39;, this)" class="admin-filter-btn min-h-[36px] px-gutter-sm rounded bg-surface text-on-surface font-label text-label-sm">Unpaid</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="bg-surface border border-sky-border rounded-md shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-sky-tint border-b border-sky-border">
+              <th class="p-gutter-md font-label text-label-sm text-on-surface">Name</th>
+              <th class="p-gutter-md font-label text-label-sm text-on-surface">Mobile</th>
+              <th class="p-gutter-md font-label text-label-sm text-on-surface">Age</th>
+              <th class="p-gutter-md font-label text-label-sm text-on-surface">Address</th>
+              <th class="p-gutter-md font-label text-label-sm text-on-surface">Date</th>
+              <th class="p-gutter-md font-label text-label-sm text-on-surface">Slot</th>
+              <th class="p-gutter-md font-label text-label-sm text-on-surface">Status</th>
+              <th class="p-gutter-md font-label text-label-sm text-on-surface">Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-patients-tbody" class="divide-y divide-sky-tint">
+            <tr data-name="aarav mehta" data-mobile="9845011223" data-status="Paid" class="admin-pat-row hover:bg-sky-tint/30">
+              <td class="p-gutter-md font-label text-label-lg text-on-surface">Aarav Mehta</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">+91 98450 11223</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">32</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface">Indiranagar, Bengaluru</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">24 Dec 2026</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">10:00 AM</td>
+              <td class="p-gutter-md"><span class="row-badge font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Paid</span></td>
+              <td class="p-gutter-md"><button type="button" onclick="openPatientDetail(this)" class="min-h-[36px] px-gutter-sm rounded border border-sky-action text-sky-action font-label text-label-sm hover:bg-sky-tint">View</button></td>
+            </tr>
+            <tr data-name="meera mehta" data-mobile="9845011224" data-status="Unpaid" class="admin-pat-row hover:bg-sky-tint/30">
+              <td class="p-gutter-md font-label text-label-lg text-on-surface">Meera Mehta</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">+91 98450 11224</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">58</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface">Indiranagar, Bengaluru</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">24 Dec 2026</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">10:30 AM</td>
+              <td class="p-gutter-md"><span class="row-badge font-label text-label-sm bg-status-cancelled-bg text-status-cancelled-fg px-gutter-sm py-gutter-xs rounded-full">Unpaid</span></td>
+              <td class="p-gutter-md"><button type="button" onclick="openPatientDetail(this)" class="min-h-[36px] px-gutter-sm rounded border border-sky-action text-sky-action font-label text-label-sm hover:bg-sky-tint">View</button></td>
+            </tr>
+            <tr data-name="rohan verma" data-mobile="9880144512" data-status="Unpaid" class="admin-pat-row hover:bg-sky-tint/30">
+              <td class="p-gutter-md font-label text-label-lg text-on-surface">Rohan Verma</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">+91 98801 44512</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">41</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface">Koramangala, Bengaluru</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">24 Dec 2026</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">11:15 AM</td>
+              <td class="p-gutter-md"><span class="row-badge font-label text-label-sm bg-status-cancelled-bg text-status-cancelled-fg px-gutter-sm py-gutter-xs rounded-full">Unpaid</span></td>
+              <td class="p-gutter-md"><button type="button" onclick="openPatientDetail(this)" class="min-h-[36px] px-gutter-sm rounded border border-sky-action text-sky-action font-label text-label-sm hover:bg-sky-tint">View</button></td>
+            </tr>
+            <tr data-name="sneha rao" data-mobile="9900277310" data-status="Paid" class="admin-pat-row hover:bg-sky-tint/30">
+              <td class="p-gutter-md font-label text-label-lg text-on-surface">Sneha Rao</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">+91 99002 77310</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">27</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface">HSR Layout, Bengaluru</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">24 Dec 2026</td>
+              <td class="p-gutter-md font-body text-body-md text-on-surface tabular-nums">12:00 PM</td>
+              <td class="p-gutter-md"><span class="row-badge font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Paid</span></td>
+              <td class="p-gutter-md"><button type="button" onclick="openPatientDetail(this)" class="min-h-[36px] px-gutter-sm rounded border border-sky-action text-sky-action font-label text-label-sm hover:bg-sky-tint">View</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PATIENT DETAIL WITH PAYMENT HISTORY & MARK AS PAID -->
+    <section id="view-patient-detail" hidden class="admin-view flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button type="button" onclick="showAdminView(&#39;patients&#39;)" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm font-label text-label-lg text-sky-action hover:underline">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Patients</span>
+        </button>
+        <button id="mark-paid-btn" type="button" onclick="markDetailAsPaid()" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg">Mark as Paid</span>
+        </button>
+      </div>
+
+      <article class="bg-surface border border-sky-border rounded-md p-gutter-xl shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h1 id="pd-name" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Meera Mehta</h1>
+          <span id="pd-badge" data-design-text-token="label-sm" class="font-label text-label-sm bg-status-cancelled-bg text-status-cancelled-fg px-gutter-md py-gutter-xs rounded-full">Unpaid</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-sky-tint">
+          <div><span class="font-label text-label-sm text-sky-action block">Mobile &amp; Age</span><span id="pd-meta" class="font-body text-body-md text-on-surface tabular-nums">+91 98450 11224 · 58 yrs</span></div>
+          <div><span class="font-label text-label-sm text-sky-action block">Address</span><span id="pd-addr" class="font-body text-body-md text-on-surface">Indiranagar, Bengaluru</span></div>
+        </div>
+      </article>
+
+      <article class="bg-surface border border-sky-border rounded-md p-gutter-xl shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Payment History</h2>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-md rounded border border-sky-border flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-lg text-on-surface block tabular-nums">24 Dec 2026 · 10:30 AM</span>
+              <span class="font-body text-body-md text-on-surface">Clinic Consultation Fee</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-title-md text-on-surface tabular-nums">₹500</span>
+              <span id="pd-hist-badge" class="font-label text-label-sm bg-status-cancelled-bg text-status-cancelled-fg px-gutter-sm py-gutter-xs rounded-full">Unpaid</span>
+            </div>
+          </div>
+          <div class="p-gutter-md rounded border border-sky-border flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-lg text-on-surface block tabular-nums">14 Sep 2026 · 11:00 AM</span>
+              <span class="font-body text-body-md text-on-surface">Follow-up Consultation</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-title-md text-on-surface tabular-nums">₹500</span>
+              <span class="font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Paid</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 4: EDIT PROFILE -->
+    <section id="view-profile" hidden class="admin-view bg-surface border border-sky-border rounded-md p-gutter-xl shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] flex flex-col gap-gutter-lg max-w-3xl">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Edit Doctor Profile</h1>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;doc-prof-saved&#39;).hidden = false;" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-lg text-on-surface">Doctor Name</label>
+          <input type="text" value="Dr. Ananya Sharma" class="min-h-[44px] bg-surface border border-sky-border rounded px-gutter-md font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-lg text-on-surface">Qualifications</label>
+          <input type="text" value="MBBS, MD (General Medicine)" class="min-h-[44px] bg-surface border border-sky-border rounded px-gutter-md font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-lg text-on-surface">Consultation Fee (₹)</label>
+          <input type="number" value="500" class="min-h-[44px] bg-surface border border-sky-border rounded px-gutter-md font-body text-body-md tabular-nums">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-lg text-on-surface">Timings</label>
+          <input type="text" value="Mon–Sat: 9:30 AM–1:30 PM, 4:30 PM–8:30 PM" class="min-h-[44px] bg-surface border border-sky-border rounded px-gutter-md font-body text-body-md tabular-nums">
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-lg text-on-surface">Clinic Address</label>
+          <input type="text" value="CarePlus Polyclinic, #412, 100 Feet Road, Indiranagar, Bengaluru 560038" class="min-h-[44px] bg-surface border border-sky-border rounded px-gutter-md font-body text-body-md">
+        </div>
+        <div class="md:col-span-2 flex items-center gap-gutter-md">
+          <button type="submit" class="min-h-[44px] px-gutter-xl rounded bg-sky-action text-on-sky-action font-label text-label-lg">Save Profile</button>
+          <span id="doc-prof-saved" hidden class="font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-md py-gutter-xs rounded-full">Profile Updated</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- VIEW 5: DOCTOR LOGIN -->
+    <section id="view-login" hidden class="admin-view max-w-md mx-auto w-full bg-surface border border-sky-border rounded-md p-gutter-xl shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] flex flex-col gap-gutter-md">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Doctor Portal Login</h1>
+      <form onsubmit="event.preventDefault(); showAdminView(&#39;dashboard&#39;);" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-lg text-on-surface">Doctor ID or Email</label>
+          <input type="text" value="DOC-1042" class="min-h-[44px] bg-surface border border-sky-border rounded px-gutter-md font-body text-body-md tabular-nums">
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <label class="font-label text-label-lg text-on-surface">Password</label>
+          <input type="password" value="••••••••" class="min-h-[44px] bg-surface border border-sky-border rounded px-gutter-md font-body text-body-md">
+        </div>
+        <button type="submit" class="min-h-[48px] rounded bg-sky-action text-on-sky-action font-label text-label-lg">Sign In to Portal</button>
+      </form>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var activeFilter = 'all';
+      var activeRow = null;
+
+      window.showAdminView = function (view) {
+        document.querySelectorAll('.admin-view').forEach(function (v) { v.hidden = true; });
+        var target = document.getElementById('view-' + view);
+        if (target) target.hidden = false;
+        document.querySelectorAll('.admin-nav-btn').forEach(function (b) {
+          var isMatch = b.getAttribute('data-nav') === view;
+          b.className = isMatch
+            ? 'admin-nav-btn shrink-0 flex items-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg text-left'
+            : 'admin-nav-btn shrink-0 flex items-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface text-on-surface hover:bg-sky-tint font-label text-label-lg text-left';
+        });
+      };
+
+      window.setAdminFilter = function (status, btn) {
+        activeFilter = status;
+        document.querySelectorAll('.admin-filter-btn').forEach(function (b) {
+          b.className = b === btn
+            ? 'admin-filter-btn min-h-[36px] px-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-sm'
+            : 'admin-filter-btn min-h-[36px] px-gutter-sm rounded bg-surface text-on-surface font-label text-label-sm';
+        });
+        window.filterAdminPatients();
+      };
+
+      window.filterAdminPatients = function () {
+        var q = (document.getElementById('admin-pat-search').value || '').trim().toLowerCase();
+        document.querySelectorAll('.admin-pat-row').forEach(function (row) {
+          var n = row.getAttribute('data-name') || '';
+          var m = row.getAttribute('data-mobile') || '';
+          var st = row.getAttribute('data-status') || '';
+          row.hidden = !((!q || n.indexOf(q) !== -1 || m.indexOf(q) !== -1) && (activeFilter === 'all' || st === activeFilter));
+        });
+      };
+
+      window.openPatientDetail = function (btn) {
+        activeRow = btn.closest('tr');
+        var cells = activeRow.querySelectorAll('td');
+        document.getElementById('pd-name').textContent = cells[0].textContent;
+        document.getElementById('pd-meta').textContent = cells[1].textContent + ' · ' + cells[2].textContent + ' yrs';
+        document.getElementById('pd-addr').textContent = cells[3].textContent;
+        var isPaid = activeRow.getAttribute('data-status') === 'Paid';
+        document.getElementById('pd-badge').textContent = isPaid ? 'Paid' : 'Unpaid';
+        document.getElementById('pd-badge').className = isPaid
+          ? 'font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-md py-gutter-xs rounded-full'
+          : 'font-label text-label-sm bg-status-cancelled-bg text-status-cancelled-fg px-gutter-md py-gutter-xs rounded-full';
+        document.getElementById('pd-hist-badge').textContent = isPaid ? 'Paid' : 'Unpaid';
+        document.getElementById('pd-hist-badge').className = isPaid
+          ? 'font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full'
+          : 'font-label text-label-sm bg-status-cancelled-bg text-status-cancelled-fg px-gutter-sm py-gutter-xs rounded-full';
+        document.getElementById('mark-paid-btn').hidden = isPaid;
+        window.showAdminView('patient-detail');
+      };
+
+      window.markDetailAsPaid = function () {
+        document.getElementById('pd-badge').textContent = 'Paid';
+        document.getElementById('pd-badge').className = 'font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-md py-gutter-xs rounded-full';
+        document.getElementById('pd-hist-badge').textContent = 'Paid';
+        document.getElementById('pd-hist-badge').className = 'font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full';
+        document.getElementById('mark-paid-btn').hidden = true;
+        if (activeRow) {
+          activeRow.setAttribute('data-status', 'Paid');
+          var badge = activeRow.querySelector('.row-badge');
+          badge.textContent = 'Paid';
+          badge.className = 'row-badge font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full';
+        }
+      };
+    })();
+  </script>
+
+
+</body></html>

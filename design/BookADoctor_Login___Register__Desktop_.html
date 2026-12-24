@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookADoctor — Login or Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c84b6f3cfdd66d51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-primary': '#0EA5E9',
+        'on-sky-primary': '#0F172A',
+        'sky-action': '#0369A1',
+        'on-sky-action': '#FFFFFF',
+        'sky-tint': '#E0F2FE',
+        'on-sky-tint': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'sky-border': '#BAE6FD',
+        'status-available-bg': '#DCFCE7',
+        'status-available-fg': '#15803D',
+        'status-pending-bg': '#FEF3C7',
+        'status-pending-fg': '#B45309',
+        'status-cancelled-bg': '#FEE2E2',
+        'status-cancelled-fg': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-sky-tint text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Minimal Auth Header -->
+  <header class="bg-surface border-b border-sky-border">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="flex items-center gap-gutter-sm shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-primary">
+        <span class="w-10 h-10 rounded-md bg-sky-primary text-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">medical_services</span>
+        </span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">BookADoctor</span>
+      </a>
+      <a href="#back" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded font-label text-label-lg text-sky-action hover:bg-sky-tint transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Home</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Centered Auth Card -->
+  <main id="top" class="flex-1 flex items-center justify-center px-gutter-lg py-gutter-xl">
+    <section class="w-full max-w-[480px] bg-surface border border-sky-border rounded-md p-gutter-xl shadow-[0_8px_24px_-4px_rgba(14,165,233,0.12),0_2px_8px_-2px_rgba(15,23,42,0.06)] flex flex-col gap-gutter-lg">
+      <!-- Title & Trust Note -->
+      <header class="flex flex-col gap-gutter-xs text-center">
+        <div class="mx-auto w-12 h-12 rounded-full bg-sky-tint flex items-center justify-center mb-gutter-xs">
+          <span class="material-symbols-outlined text-[26px] text-sky-primary" aria-hidden="true">verified_user</span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+          Sign in to BookADoctor
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+          Book appointments faster and manage your clinic visits in one place.
+        </p>
+      </header>
+
+      <!-- Step 1: Continue with Google -->
+      <div class="flex flex-col gap-gutter-sm">
+        <button id="google-btn-desktop" type="button" onclick="handleGoogleSignIn()" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-surface border border-sky-border font-label text-label-lg text-on-surface shadow-[0_2px_8px_rgba(14,165,233,0.06)] hover:bg-sky-tint transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-primary">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <div id="google-connected-pill" hidden class="flex items-center justify-between gap-gutter-sm bg-sky-tint border border-sky-border rounded px-gutter-md py-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Google verified: aarav.mehta@gmail.com</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Linked</span>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-gutter-md">
+        <span class="flex-1 h-px bg-sky-border"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Required Patient Details</span>
+        <span class="flex-1 h-px bg-sky-border"></span>
+      </div>
+
+      <!-- Step 2: Required Name & Mobile Number -->
+      <form id="login-form-desktop" class="flex flex-col gap-gutter-md" onsubmit="handleAuthSubmit(event)">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="patient-name-desktop" class="font-label text-label-lg text-on-surface flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-lg">Full Name</span>
+            <span class="text-status-cancelled-fg" aria-hidden="true">*</span>
+          </label>
+          <div class="flex items-center min-h-[48px] bg-surface border border-sky-border rounded px-gutter-md gap-gutter-sm focus-within:border-sky-primary focus-within:ring-2 focus-within:ring-sky-tint">
+            <span class="material-symbols-outlined text-[20px] text-sky-primary shrink-0" aria-hidden="true">person</span>
+            <input id="patient-name-desktop" name="fullName" type="text" required placeholder="Enter your full name (e.g. Aarav Mehta)" class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface/60 focus:ring-0">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="patient-mobile-desktop" class="font-label text-label-lg text-on-surface flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-lg">Mobile Number</span>
+            <span class="text-status-cancelled-fg" aria-hidden="true">*</span>
+          </label>
+          <div class="flex items-center min-h-[48px] bg-surface border border-sky-border rounded overflow-hidden focus-within:border-sky-primary focus-within:ring-2 focus-within:ring-sky-tint">
+            <span data-design-text-token="label-lg" class="bg-sky-tint border-r border-sky-border px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface tabular-nums shrink-0">+91</span>
+            <input id="patient-mobile-desktop" name="mobile" type="tel" required maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" class="flex-1 bg-transparent border-0 px-gutter-md py-0 font-body text-body-md text-on-surface tabular-nums placeholder:text-on-surface/60 focus:ring-0">
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface/80">
+            Clinic booking confirmations and slot reminders are sent via SMS &amp; WhatsApp.
+          </span>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 mt-gutter-xs">
+          <span data-design-text-token="label-lg">Save &amp; Continue</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <div id="auth-success-desktop" hidden role="status" class="flex items-center gap-gutter-sm bg-status-available-bg text-status-available-fg rounded px-gutter-md py-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+          <span id="auth-success-text" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+        </div>
+      </form>
+
+      <footer class="pt-gutter-sm border-t border-sky-tint text-center">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">
+          By continuing, you agree to BookADoctor&#39;s <a href="#terms" class="text-sky-action hover:underline">Terms</a> &amp; <a href="#privacy" class="text-sky-action hover:underline">Privacy Policy</a>.
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      window.handleGoogleSignIn = function () {
+        var pill = document.getElementById('google-connected-pill');
+        var nameInput = document.getElementById('patient-name-desktop');
+        pill.hidden = false;
+        if (!nameInput.value.trim()) {
+          nameInput.value = 'Aarav Mehta';
+        }
+        document.getElementById('patient-mobile-desktop').focus();
+      };
+
+      window.handleAuthSubmit = function (e) {
+        e.preventDefault();
+        var name = document.getElementById('patient-name-desktop').value.trim();
+        var mobile = document.getElementById('patient-mobile-desktop').value.trim();
+        if (!name || !/^[0-9]{10}$/.test(mobile)) return;
+        var box = document.getElementById('auth-success-desktop');
+        document.getElementById('auth-success-text').textContent = 'Welcome, ' + name + ' (+91 ' + mobile + ')';
+        box.hidden = false;
+      };
+    })();
+  </script>
+
+
+</body></html>

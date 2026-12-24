@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookADoctor — Mobile Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c84b6f3cfdd66d51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-primary': '#0EA5E9',
+        'on-sky-primary': '#0F172A',
+        'sky-action': '#0369A1',
+        'on-sky-action': '#FFFFFF',
+        'sky-tint': '#E0F2FE',
+        'on-sky-tint': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'sky-border': '#BAE6FD',
+        'status-available-bg': '#DCFCE7',
+        'status-available-fg': '#15803D',
+        'status-pending-bg': '#FEF3C7',
+        'status-pending-fg': '#B45309',
+        'status-cancelled-bg': '#FEE2E2',
+        'status-cancelled-fg': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Mobile Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-sky-border">
+    <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-9 h-9 rounded-md bg-sky-primary text-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">BookADoctor</span>
+      </a>
+
+      <!-- City + Login -->
+      <div class="flex items-center gap-gutter-xs">
+        <div class="relative flex items-center bg-sky-tint border border-sky-border rounded px-gutter-sm min-h-[44px]">
+          <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">location_on</span>
+          <label for="city-select-mobile" class="sr-only">Select City</label>
+          <select id="city-select-mobile" class="bg-transparent border-0 py-0 pl-gutter-xs pr-gutter-md font-label text-label-sm text-on-surface focus:ring-0">
+            <option value="Bengaluru" selected>Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi NCR">Delhi NCR</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Pune">Pune</option>
+          </select>
+        </div>
+
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface border border-sky-action text-sky-action font-label text-label-sm">
+          <span data-design-text-token="label-sm">Login</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar Row -->
+    <div class="px-gutter-md pb-gutter-sm">
+      <!-- COMPONENT: searchbar-standard -->
+      <form id="search-form-mobile" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full min-h-[48px] bg-surface border border-sky-border rounded-md px-gutter-md gap-gutter-sm shadow-[0_2px_8px_rgba(14,165,233,0.06)] focus-within:border-sky-primary focus-within:ring-2 focus-within:ring-sky-tint">
+        <span class="material-symbols-outlined text-[20px] text-sky-primary shrink-0" aria-hidden="true">search</span>
+        <input id="search-input-mobile" type="search" aria-label="Search by doctor name or doctor ID" placeholder="Search doctor name or ID (DOC-1042)" class="flex-1 bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface/60 focus:ring-0">
+      </form>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Mobile Hero + Specialty Chips -->
+    <section class="bg-sky-tint border-b border-sky-border px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-on-surface text-balance">
+          Book verified doctors in seconds
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+          Upfront clinic fees and instant slot confirmation across India.
+        </p>
+      </div>
+
+      <!-- Scrollable Specialty Chips -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Specialties</span>
+        <div id="category-chips-mobile" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Doctor specialties">
+          <button data-specialty="All" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-sky-action text-on-sky-action font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-lg">All</span>
+          </button>
+          <button data-specialty="General Physician" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface text-on-sky-tint border border-sky-border font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-lg">General Physician</span>
+          </button>
+          <button data-specialty="Dentist" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface text-on-sky-tint border border-sky-border font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">dentistry</span>
+            <span data-design-text-token="label-lg">Dentist</span>
+          </button>
+          <button data-specialty="Cardiologist" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface text-on-sky-tint border border-sky-border font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">cardiology</span>
+            <span data-design-text-token="label-lg">Cardiologist</span>
+          </button>
+          <button data-specialty="Dermatologist" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface text-on-sky-tint border border-sky-border font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">dermatology</span>
+            <span data-design-text-token="label-lg">Dermatologist</span>
+          </button>
+          <button data-specialty="Gynecologist" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface text-on-sky-tint border border-sky-border font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">pregnant_woman</span>
+            <span data-design-text-token="label-lg">Gynecologist</span>
+          </button>
+          <button data-specialty="Pediatrician" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface text-on-sky-tint border border-sky-border font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">child_care</span>
+            <span data-design-text-token="label-lg">Pediatrician</span>
+          </button>
+          <button data-specialty="Orthopedic" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface text-on-sky-tint border border-sky-border font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-sky-primary" aria-hidden="true">orthopedics</span>
+            <span data-design-text-token="label-lg">Orthopedic</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor Cards List -->
+    <section class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div>
+          <h2 id="results-heading-mobile" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+            Doctors in Bengaluru
+          </h2>
+          <p id="results-count-mobile" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+            7 verified specialists available
+          </p>
+        </div>
+      </div>
+
+      <div id="doctors-grid-mobile" class="grid grid-cols-1 gap-gutter-md">
+        <!-- Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-specialty="General Physician" data-name="Dr. Ananya Sharma" data-docid="DOC-1042" class="doctor-card-mobile flex flex-col gap-gutter-md bg-surface border border-sky-border rounded-md p-gutter-md shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08),0_2px_6px_-1px_rgba(15,23,42,0.05)]">
+          <header class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDefHBL9sXwSoFkE3P-VTRzVEm2l1ECdetsrmtxSVys5fEwIWGOM2OBqo7hTmyy5_0GtK7ruQxhV_NAgPEonA6DpEbGiWonwF_BAC7_uaQFCcPAt1GtjvB1HIESeOWkjMBoOzwB8kh9A9KYQlFgejEMgs2-DPVQd9ewqb13p5YfaizM8SWFg60IknyWQafTjqOqJKDq9VTEagnGrleWcReketH4zYSzeelz82Sq1MZr5T8ea-AMQQ" alt="Dr. Ananya Sharma" class="w-16 h-16 rounded-md object-cover border border-sky-border shrink-0" data-stitch-original-src="343c3be646960ab5===../../images/doctor_ananya.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action bg-sky-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums">DOC-1042</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Available</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Dr. Ananya Sharma</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">General Physician · 11 yrs exp.</p>
+            </div>
+          </header>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-sky-tint">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Indiranagar, Bengaluru</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Today, 4:30 PM</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹600</span>
+            </div>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+              <span data-design-text-token="label-lg">Book Now</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-specialty="Cardiologist" data-name="Dr. Rohan Deshmukh" data-docid="DOC-2189" class="doctor-card-mobile flex flex-col gap-gutter-md bg-surface border border-sky-border rounded-md p-gutter-md shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08),0_2px_6px_-1px_rgba(15,23,42,0.05)]">
+          <header class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAablSD1-lZtf2lqNdJqIw8D4ASeBMznLqnZiAMp-rEZPPHJK4Xa2CZFWccMQFyd-HSJryBgr25HWhgEY7TQuOCb-TY9F2j_TWOj0M7paTmqrykP_a7QWIAGQUpBUFNIWRQngAsydGcDx7Rseo0Wf_dU2meqynjcSrkZFWpccPmCo86kCWUZay8Q6e1glSwSd8Rkvr4Vmydf7nuytolwV85EMOR3nKBOE4rwdxGjlyeoLTtG84v" alt="Dr. Rohan Deshmukh" class="w-16 h-16 rounded-md object-cover border border-sky-border shrink-0" data-stitch-original-src="3b19d79139942f3c===../../images/doctor_rohan.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action bg-sky-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums">DOC-2189</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-pending-bg text-status-pending-fg px-gutter-sm py-gutter-xs rounded-full">Few Slots</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Dr. Rohan Deshmukh</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Cardiologist · 16 yrs exp.</p>
+            </div>
+          </header>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-sky-tint">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Koramangala, Bengaluru</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Today, 6:15 PM</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹1,200</span>
+            </div>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+              <span data-design-text-token="label-lg">Book Now</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-specialty="Dermatologist" data-name="Dr. Meera Nair" data-docid="DOC-3054" class="doctor-card-mobile flex flex-col gap-gutter-md bg-surface border border-sky-border rounded-md p-gutter-md shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08),0_2px_6px_-1px_rgba(15,23,42,0.05)]">
+          <header class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFSjk5d2oLLtDbATc5Guy4N-98WrmTqyBtgwePuztIJeijQmjSiqZSpBvMeWCSevmWgeFd0g66TbtLvuvItzjPPkrLYXdWeMdFRncwW-jeX_cajEhZ_l_TM4QlADWPext6wXHY7sBwiBjbKC6Y_snuy4woTxh6O2n9SSpv6nRc_ndVxx2k4eH3C68CQOwEtRRr9hoJ3VpnZNreVuQ6u60r72s7BLad0EP5ZwThvRBcbeFbgYZh" alt="Dr. Meera Nair" class="w-16 h-16 rounded-md object-cover border border-sky-border shrink-0" data-stitch-original-src="ca2d3f8648ff4b0c===../../images/doctor_meera.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action bg-sky-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums">DOC-3054</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Available</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Dr. Meera Nair</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dermatologist · 9 yrs exp.</p>
+            </div>
+          </header>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-sky-tint">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">HSR Layout, Bengaluru</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Tomorrow, 10:15 AM</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹800</span>
+            </div>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+              <span data-design-text-token="label-lg">Book Now</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-specialty="Dentist" data-name="Dr. Vikram Kulkarni" data-docid="DOC-4118" class="doctor-card-mobile flex flex-col gap-gutter-md bg-surface border border-sky-border rounded-md p-gutter-md shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08),0_2px_6px_-1px_rgba(15,23,42,0.05)]">
+          <header class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_m-8iFs7tG6zW9DqGw3ykLsk2QGZTvlQmiCWNLjaJu5ECpSS_Ib231oIOGEf5EeGXxhzG4LvbyMn3FyvwXJTcpV7kVECQd31kZl8NIoYPhGPEDBFg4dnym0M6-5__YlJCoZCdbmonh8EFhas-T2YuuLUhzZWBhJmfahdeOr13N2518yG1kyVco0IdaDUSyzCZWED5svxfMxDpoU6WrZZvYpXLl1aebrGAypPONY6j-La28KFe" alt="Dr. Vikram Kulkarni" class="w-16 h-16 rounded-md object-cover border border-sky-border shrink-0" data-stitch-original-src="24f9b6fc43829f6e===../../images/doctor_vikram.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action bg-sky-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums">DOC-4118</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Available</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Dr. Vikram Kulkarni</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dentist · 13 yrs exp.</p>
+            </div>
+          </header>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-sky-tint">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Jayanagar, Bengaluru</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Today, 5:15 PM</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹500</span>
+            </div>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+              <span data-design-text-token="label-lg">Book Now</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-specialty="Gynecologist" data-name="Dr. Priya Iyer" data-docid="DOC-5203" class="doctor-card-mobile flex flex-col gap-gutter-md bg-surface border border-sky-border rounded-md p-gutter-md shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08),0_2px_6px_-1px_rgba(15,23,42,0.05)]">
+          <header class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBW5TF60bMMvMvgqorQApCNLoevwlvqx0B_LYSBfr2-WUTm_Snjo3M1-wtRbF337KsvzIWoqOXsPPdumLNGX6i9v51oCgJzfbrYSC60T2XoqdK4-vYL0LgTZBlMegRfj0dKgfGu69UijsVD6mRdS3-LpqlaNhB625dSd9iaptkmXCpaLETnpRLsypbpWEn2j5PRF5jyNpFrHvSTAOEvIZP1nBoKb-p3SIy8cjgEwEJvlWfR43Hn" alt="Dr. Priya Iyer" class="w-16 h-16 rounded-md object-cover border border-sky-border shrink-0" data-stitch-original-src="f510479c914769d4===../../images/doctor_priya.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action bg-sky-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums">DOC-5203</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Available</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Dr. Priya Iyer</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Gynecologist · 14 yrs exp.</p>
+            </div>
+          </header>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-sky-tint">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Whitefield, Bengaluru</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Tomorrow, 11:00 AM</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹900</span>
+            </div>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+              <span data-design-text-token="label-lg">Book Now</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-specialty="Pediatrician" data-name="Dr. Arjun Reddy" data-docid="DOC-6091" class="doctor-card-mobile flex flex-col gap-gutter-md bg-surface border border-sky-border rounded-md p-gutter-md shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08),0_2px_6px_-1px_rgba(15,23,42,0.05)]">
+          <header class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV3nFuNc0EuBUEITY5wcf2z88K98jZAWbWLCQhz78sF0HfiTXVTffGbdoc8DxR8FsxfqL4Rjba8zueR54amDBF-xEhlC6SwUpoUIBh79KR1fg0S7dAS6E2xDq02k1mzbU0NynCSIUOYakxkU72E0qGJkZYx8SeR2iAn5gmufcMxpSY2Fx4uusjv-teFK_TjBM5Ie_YyUUQfmYNoNIKrl8c5v4AOq868je4a6HkVXNp4bhQzIqL" alt="Dr. Arjun Reddy" class="w-16 h-16 rounded-md object-cover border border-sky-border shrink-0" data-stitch-original-src="e0bcb88fb24d26f3===../../images/doctor_arjun.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action bg-sky-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums">DOC-6091</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Available</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Dr. Arjun Reddy</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pediatrician · 10 yrs exp.</p>
+            </div>
+          </header>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-sky-tint">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Malleshwaram, Bengaluru</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Today, 7:00 PM</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹700</span>
+            </div>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+              <span data-design-text-token="label-lg">Book Now</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 7 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-specialty="Orthopedic" data-name="Dr. Kabir Malhotra" data-docid="DOC-7135" class="doctor-card-mobile flex flex-col gap-gutter-md bg-surface border border-sky-border rounded-md p-gutter-md shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08),0_2px_6px_-1px_rgba(15,23,42,0.05)]">
+          <header class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmFZet9xMtB_3LKTZVLWGnH9dBNpQajtQLOBHzrVqsqZPVFBce7wHUgNlp86XNbgfSVgwREgZHgiVU91GywHwsmLn2rHy45mS0otWi5y7g-vK-pjX3D_TjNUXY_8Cg0zlR0Eii6PdA5mFm6c6ijTyadhCMuVoPPpc7dR99nEPEEtHvVX9QfjbXVJobVj6bdWvavRj15aKiBleCchcUjaHAVBQ8gHMz07GbqIlQb74z8EAymkLn" alt="Dr. Kabir Malhotra" class="w-16 h-16 rounded-md object-cover border border-sky-border shrink-0" data-stitch-original-src="b2d2364aba6b9a59===../../images/doctor_kabir.jpg">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action bg-sky-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums">DOC-7135</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-status-cancelled-bg text-status-cancelled-fg px-gutter-sm py-gutter-xs rounded-full">Slot Full</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Dr. Kabir Malhotra</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Orthopedic · 18 yrs exp.</p>
+            </div>
+          </header>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-sky-tint">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sadashivanagar, Bengaluru</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-sky-primary shrink-0" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Thu, 9:30 AM</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">₹1,000</span>
+            </div>
+          </div>
+          <footer>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+              <span data-design-text-token="label-lg">Book Now</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Footer -->
+  <footer class="bg-sky-tint border-t border-sky-border px-gutter-md py-gutter-lg flex flex-col gap-gutter-md mt-auto">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="w-8 h-8 rounded bg-sky-primary text-surface flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medical_services</span>
+      </span>
+      <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">BookADoctor</span>
+    </div>
+    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-balance">
+      Fast, transparent clinic appointment booking across India.
+    </p>
+    <div class="grid grid-cols-2 gap-gutter-sm">
+      <a href="#top" class="font-body text-body-md text-sky-action">Specialties</a>
+      <a href="#top" class="font-body text-body-md text-sky-action">Top Cities</a>
+      <a href="#top" class="font-body text-body-md text-sky-action">Help &amp; Support</a>
+      <a href="#top" class="font-body text-body-md text-sky-action">Privacy &amp; Terms</a>
+    </div>
+    <div class="pt-gutter-sm border-t border-sky-border">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">© 2026 BookADoctor India</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var activeSpecialty = 'All';
+      var searchInput = document.getElementById('search-input-mobile');
+      var citySelect = document.getElementById('city-select-mobile');
+      var chips = document.querySelectorAll('.specialty-chip-mobile');
+      var cards = document.querySelectorAll('.doctor-card-mobile');
+      var resultsHeading = document.getElementById('results-heading-mobile');
+      var resultsCount = document.getElementById('results-count-mobile');
+
+      function applyFilters() {
+        var query = (searchInput.value || '').trim().toLowerCase();
+        var selectedCity = citySelect.value;
+        var visible = 0;
+
+        resultsHeading.textContent = 'Doctors in ' + selectedCity;
+
+        cards.forEach(function (card) {
+          var name = (card.getAttribute('data-name') || '').toLowerCase();
+          var docId = (card.getAttribute('data-docid') || '').toLowerCase();
+          var spec = card.getAttribute('data-specialty') || '';
+
+          var matchesQuery = !query || name.indexOf(query) !== -1 || docId.indexOf(query) !== -1;
+          var matchesSpec = activeSpecialty === 'All' || spec === activeSpecialty;
+
+          if (matchesQuery && matchesSpec) {
+            card.hidden = false;
+            visible++;
+          } else {
+            card.hidden = true;
+          }
+        });
+
+        resultsCount.textContent = visible + ' verified specialist' + (visible === 1 ? '' : 's') + ' available';
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeSpecialty = chip.getAttribute('data-specialty') || 'All';
+          chips.forEach(function (c) {
+            var isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.className = 'specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-sky-action text-on-sky-action font-label text-label-lg';
+            } else {
+              c.className = 'specialty-chip-mobile shrink-0 inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-surface text-on-sky-tint border border-sky-border font-label text-label-lg';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      citySelect.addEventListener('change', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

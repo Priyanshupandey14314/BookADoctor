@@ -1,0 +1,6 @@
+{
+  "name": "BookADoctor",
+  "description": "Book verified doctor appointments across India with upfront consultation fees, 15-minute clinic slots, customer accounts, and Doctor/Super Admin portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

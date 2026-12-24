@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookADoctor — Mobile Doctor Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c84b6f3cfdd66d51===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-primary': '#0EA5E9',
+        'on-sky-primary': '#0F172A',
+        'sky-action': '#0369A1',
+        'on-sky-action': '#FFFFFF',
+        'sky-tint': '#E0F2FE',
+        'on-sky-tint': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'sky-border': '#BAE6FD',
+        'status-available-bg': '#DCFCE7',
+        'status-available-fg': '#15803D',
+        'status-pending-bg': '#FEF3C7',
+        'status-pending-fg': '#B45309',
+        'status-cancelled-bg': '#FEE2E2',
+        'status-cancelled-fg': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-sky-tint/40 text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Contextual Mobile Header -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-sky-border">
+    <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="#back" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-sky-action">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Doctors</span>
+      </a>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-sky-action bg-sky-tint px-gutter-sm py-gutter-xs rounded-full tabular-nums">DOC-1042</span>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md pb-24">
+    <!-- Doctor Summary Card -->
+    <article class="bg-surface border border-sky-border rounded-md p-gutter-md shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDefHBL9sXwSoFkE3P-VTRzVEm2l1ECdetsrmtxSVys5fEwIWGOM2OBqo7hTmyy5_0GtK7ruQxhV_NAgPEonA6DpEbGiWonwF_BAC7_uaQFCcPAt1GtjvB1HIESeOWkjMBoOzwB8kh9A9KYQlFgejEMgs2-DPVQd9ewqb13p5YfaizM8SWFg60IknyWQafTjqOqJKDq9VTEagnGrleWcReketH4zYSzeelz82Sq1MZr5T8ea-AMQQ" alt="Dr. Ananya Sharma" class="w-20 h-20 rounded-md object-cover object-top border border-sky-border shrink-0" data-stitch-original-src="343c3be646960ab5===../../images/doctor_ananya.jpg">
+        <div class="flex-1 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="self-start font-label text-label-sm bg-status-available-bg text-status-available-fg px-gutter-sm py-gutter-xs rounded-full">Available Today</span>
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+            Dr. Ananya Sharma
+          </h1>
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-sky-action">General Physician</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">MBBS, MD (General Medicine) · 11 yrs exp.</p>
+        </div>
+      </div>
+
+      <!-- Clinic Photos -->
+      <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-sm border-t border-sky-tint">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_F_8PxSy-rORBm2dO7sUyjfwi7Hm_W-AeYavxbUs2tSrXhrIlkDIQhlJA7mzY0ahhQGT1cRCEDzdP55FsVMyb5vgC6GN3Hp9ksqFiVW1OKTUeQF4iT8jkabxwKF9c6QDwMFNQoMwQWlozWZ0e5L7sOmSfR7ogzdA92kBSzyZizC-mPB5fciTmMTat898xlhH2W8BIUvvA2c6cN4bvYCMtjr_tK6Tgjr8BRAokHGmSylDAJJWz8nrdaw" alt="Clinic reception" class="w-full h-20 object-cover rounded border border-sky-border" data-stitch-original-src="9cf6428715171728===../../images/clinic_reception.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdYQ5_eQCbHow93FwY2RDn8vv-fFNVNsNvrjFnYtcXg26kHwABT8XhtjTQQSrnELbkrhhBbanq1kNtCZF88WJPVUfUBs2a7-Iq1oD9LOaSbjExefkMwdwJiC9UXbkVv2ySAhJB38Wzw4qODU7moM86WrWslhGEV0vouyAlxJm-kFm-vyYFTYTy9k5AYZJU9X6xDbJmQWK26rm-q2pcyj0SRq6S08QSJOOLqmHdfc17-9KJio7tmytVgFndh3g" alt="Consultation room" class="w-full h-20 object-cover rounded border border-sky-border" data-stitch-original-src="3a47d63068256b12===../../images/clinic_consultation.jpg">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrSra_RSkSZMZHwt7UmwOvlXFQ8vvSxBimBlUURMuIIemgSxqkRvKne9RWI4mQZ2JbGQv4y25K5g6tI_-TXMGnTE_V8mK5Hf9gFWhsHxMrrDsA1j0pEWR3RqnLvIaWqCc_G07T8JqctgaJmVXrmIAVOFS_0JiJAobc4ZEUmVioia-dgD_5fjq6eJUuGUG3HxXOQOuGwydAoyDwiIAmV1xPeHE3ADjTX_5HjT4pZzVk7rLgP8-zuJhSM6U" alt="Diagnostic room" class="w-full h-20 object-cover rounded border border-sky-border" data-stitch-original-src="3bcd00734790a82a===../../images/clinic_equipment.jpg">
+      </div>
+    </article>
+
+    <!-- About -->
+    <article class="bg-surface border border-sky-border rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+      <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">About</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+        Dr. Ananya Sharma is a senior General Physician in Indiranagar with 11 years of experience in primary care, diabetes and hypertension management, and preventive health checkups.
+      </p>
+    </article>
+
+    <!-- Services -->
+    <article class="bg-surface border border-sky-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Services</h2>
+      <div class="flex flex-wrap gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm bg-sky-tint text-on-surface px-gutter-sm py-gutter-xs rounded-full">Fever &amp; Infections</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm bg-sky-tint text-on-surface px-gutter-sm py-gutter-xs rounded-full">Diabetes Care</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm bg-sky-tint text-on-surface px-gutter-sm py-gutter-xs rounded-full">Hypertension</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm bg-sky-tint text-on-surface px-gutter-sm py-gutter-xs rounded-full">Health Checkups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm bg-sky-tint text-on-surface px-gutter-sm py-gutter-xs rounded-full">Adult Vaccinations</span>
+      </div>
+    </article>
+
+    <!-- Clinic Address & Timings -->
+    <article class="bg-surface border border-sky-border rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Clinic Address &amp; Timings</h2>
+      <div class="flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px] text-sky-primary shrink-0" aria-hidden="true">location_on</span>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">CarePlus Polyclinic</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">#412, 100 Feet Road, Indiranagar, Bengaluru 560038</span>
+        </div>
+      </div>
+      <div class="flex items-start gap-gutter-sm pt-gutter-sm border-t border-sky-tint">
+        <span class="material-symbols-outlined text-[20px] text-sky-primary shrink-0" aria-hidden="true">schedule</span>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Timings</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Mon – Sat: 9:30 AM – 1:30 PM, 4:30 PM – 8:30 PM</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Slot Picker -->
+    <article class="bg-surface border border-sky-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Available Slots</h2>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" onclick="selectSlotMobile(this, &#39;Today, 4:30 PM&#39;)" class="slot-btn-mobile min-h-[44px] px-gutter-sm rounded border-2 border-sky-action bg-sky-tint font-label text-label-sm text-on-surface tabular-nums">Today, 4:30 PM</button>
+        <button type="button" onclick="selectSlotMobile(this, &#39;Today, 5:15 PM&#39;)" class="slot-btn-mobile min-h-[44px] px-gutter-sm rounded border border-sky-border bg-surface font-label text-label-sm text-on-surface tabular-nums">Today, 5:15 PM</button>
+      </div>
+      <div id="mobile-booking-status" hidden role="status" class="bg-status-available-bg text-status-available-fg rounded px-gutter-md py-gutter-sm flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+        <span id="mobile-booking-msg" data-design-text-token="label-sm" class="font-label text-label-sm"></span>
+      </div>
+    </article>
+  </main>
+
+  <!-- Sticky Bottom Booking Bar -->
+  <div class="sticky bottom-0 z-30 bg-surface border-t border-sky-border px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+    <div class="flex flex-col">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Consultation Fee</span>
+      <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums">₹600</span>
+    </div>
+    <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="confirmMobileBooking()" class="flex-1 inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded bg-sky-action text-on-sky-action font-label text-label-lg">
+      <span data-design-text-token="label-lg">Book Appointment</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      var selectedSlot = 'Today, 4:30 PM';
+      window.selectSlotMobile = function (btn, slot) {
+        selectedSlot = slot;
+        document.querySelectorAll('.slot-btn-mobile').forEach(function (b) {
+          b.className = 'slot-btn-mobile min-h-[44px] px-gutter-sm rounded border border-sky-border bg-surface font-label text-label-sm text-on-surface tabular-nums';
+        });
+        btn.className = 'slot-btn-mobile min-h-[44px] px-gutter-sm rounded border-2 border-sky-action bg-sky-tint font-label text-label-sm text-on-surface tabular-nums';
+      };
+      window.confirmMobileBooking = function () {
+        document.getElementById('mobile-booking-msg').textContent = 'Booked: ' + selectedSlot + ' · ₹600';
+        document.getElementById('mobile-booking-status').hidden = false;
+      };
+    })();
+  </script>
+
+
+</body></html>
