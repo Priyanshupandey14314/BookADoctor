@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { IMAGES } from '../data/seed';
 import type { AppView, Category, Doctor, UserProfile } from '../types';
 import { MaterialIcon } from './MaterialIcon';
 import { SmartImage } from './SmartImage';
@@ -339,87 +340,152 @@ export function HomeView({
       </header>
 
       <main className="flex-1">
-        {/* Hero / Discovery Section */}
-        <section className="bg-sky-tint border-b border-sky-border">
-          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-6">
-              <div className="max-w-2xl flex flex-col gap-2">
-                <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
-                  Book verified doctors near you in seconds
-                </h1>
-                <p className="font-body text-body-md md:text-body-lg text-on-surface max-w-prose">
-                  Find specialists in your neighborhood, check upfront consultation fees, and reserve your clinic slot with zero waiting.
-                </p>
+        <section className="hero-banner overflow-hidden">
+          <div className="hero-banner__inner max-w-[1200px] mx-auto px-4 md:px-6">
+            <div className="hero-banner__copy">
+              <span className="hero-enter hero-enter--one inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-label text-label-sm text-white/90 backdrop-blur">
+                <MaterialIcon name="verified_user" className="text-[16px] text-emerald-300" />
+                Trusted care, close to home
+              </span>
+              <h1 className="hero-enter hero-enter--two mt-5 max-w-2xl font-headline text-[36px] leading-[1.08] tracking-[-1.2px] text-white sm:text-[46px] md:text-[56px]">
+                The right doctor.
+                <span className="block text-emerald-300">Right around the corner.</span>
+              </h1>
+              <p className="hero-enter hero-enter--three mt-4 max-w-xl font-body text-body-md leading-7 text-slate-200 md:text-body-lg">
+                Find verified specialists, see consultation fees upfront, and book a time that works for you.
+              </p>
+              <div className="hero-enter hero-enter--four mt-7 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() =>
+                    document.getElementById('doctor-listings')?.scrollIntoView({
+                      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                        ? 'auto'
+                        : 'smooth',
+                      block: 'start',
+                    })
+                  }
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-emerald-300 px-6 font-label text-label-lg text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+                >
+                  Find a doctor
+                  <MaterialIcon name="arrow_downward" className="text-[18px]" />
+                </button>
+                <span className="inline-flex items-center gap-2 font-body text-body-md text-white/80">
+                  <MaterialIcon name="schedule" className="text-[18px] text-emerald-300" />
+                  Appointments in minutes
+                </span>
               </div>
-              <div className="hidden lg:flex items-center gap-4 bg-surface border border-sky-border rounded-md px-6 py-4 shadow-[0_4px_16px_-2px_rgba(14,165,233,0.08)] shrink-0">
-                <MaterialIcon name="verified_user" className="text-[28px] text-sky-primary" />
-                <div className="flex flex-col">
-                  <span className="font-label text-label-lg text-on-surface">
-                    100% Verified Doctors
-                  </span>
-                  <span className="font-body text-body-md text-on-surface">
-                    Instant slot confirmation
-                  </span>
+              <div className="hero-enter hero-enter--four mt-8 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-5">
+                <div>
+                  <p className="font-headline text-title-md text-white">Verified</p>
+                  <p className="font-body text-body-md text-slate-300">local specialists</p>
+                </div>
+                <div>
+                  <p className="font-headline text-title-md text-white">Upfront</p>
+                  <p className="font-body text-body-md text-slate-300">transparent fees</p>
+                </div>
+                <div>
+                  <p className="font-headline text-title-md text-white">Easy</p>
+                  <p className="font-body text-body-md text-slate-300">clinic bookings</p>
                 </div>
               </div>
             </div>
 
-            {/* Category Chips */}
-            <div className="pt-2 flex flex-col gap-2">
-              <span className="font-label text-label-sm text-on-surface">Browse by Specialty</span>
-              <div
-                className="flex items-center md:flex-wrap gap-2 overflow-x-auto md:overflow-visible no-scrollbar pb-1"
-                role="group"
-                aria-label="Doctor specialties"
-              >
-                <button
-                  type="button"
-                  aria-pressed={activeSpecialty === 'All'}
-                  onClick={() => setActiveSpecialty('All')}
-                  className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full font-label text-label-lg transition-colors whitespace-nowrap cursor-pointer ${
-                    activeSpecialty === 'All'
-                      ? 'bg-sky-action text-on-sky-action'
-                      : 'bg-surface text-on-sky-tint border border-sky-border hover:bg-sky-border'
-                  }`}
-                >
-                  <MaterialIcon
-                    name="apps"
-                    className={`text-[18px] ${
-                      activeSpecialty === 'All' ? '' : 'text-sky-primary'
-                    }`}
-                  />
-                  <span>All Specialties</span>
-                </button>
-
-                {categories.map((cat) => {
-                  const selected = activeSpecialty === cat.name;
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => setActiveSpecialty(cat.name)}
-                      className={`shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full font-label text-label-lg transition-colors whitespace-nowrap cursor-pointer ${
-                        selected
-                          ? 'bg-sky-action text-on-sky-action'
-                          : 'bg-surface text-on-sky-tint border border-sky-border hover:bg-sky-border'
-                      }`}
-                    >
-                      <MaterialIcon
-                        name={cat.icon}
-                        className={`text-[18px] ${selected ? '' : 'text-sky-primary'}`}
-                      />
-                      <span>{cat.name}</span>
-                    </button>
-                  );
-                })}
+            <div className="hero-enter hero-enter--image hero-banner__visual" aria-label="Meet your local doctors">
+              <div className="hero-banner__image-frame">
+                <SmartImage
+                  src={IMAGES.doctorAnanya}
+                  alt="Doctor ready to help you feel your best"
+                  className="hero-banner__image"
+                  fallbackIcon="person"
+                />
               </div>
+              <div className="hero-banner__floating-card">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-800">
+                  <MaterialIcon name="verified" className="text-[22px]" />
+                </span>
+                <span>
+                  <span className="block font-label text-label-lg text-slate-900">Care you can trust</span>
+                  <span className="block font-body text-body-md text-slate-600">Verified doctors near you</span>
+                </span>
+              </div>
+              <span className="hero-banner__sparkle" aria-hidden="true">
+                <MaterialIcon name="health_and_safety" className="text-[26px]" />
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section className="specialties-section" aria-labelledby="specialties-heading">
+          <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-10 md:py-14">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3 md:mb-8">
+              <div>
+                <p className="font-label text-label-sm uppercase tracking-[0.14em] text-sky-action">
+                  Care for every need
+                </p>
+                <h2
+                  id="specialties-heading"
+                  className="mt-2 font-headline text-headline-lg-mobile text-on-surface md:text-headline-lg"
+                >
+                  Browse by specialty
+                </h2>
+              </div>
+              <p className="max-w-sm font-body text-body-md text-on-surface/70">
+                Choose a specialty to find the right care and see available doctors.
+              </p>
+            </div>
+
+            <div
+              className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+              role="group"
+              aria-label="Doctor specialties"
+            >
+              <button
+                type="button"
+                aria-pressed={activeSpecialty === 'All'}
+                onClick={() => setActiveSpecialty('All')}
+                className={`specialty-card ${activeSpecialty === 'All' ? 'specialty-card--active' : ''}`}
+              >
+                <span className="specialty-card__icon">
+                  <MaterialIcon name="apps" className="text-[22px]" />
+                </span>
+                <span className="min-w-0 flex-1 text-left">
+                  <span className="block truncate font-label text-label-lg">All specialties</span>
+                  <span className="mt-1 block font-body text-body-md text-on-surface/60">
+                    {doctors.length} doctors
+                  </span>
+                </span>
+                <MaterialIcon name="arrow_forward" className="specialty-card__arrow text-[18px]" />
+              </button>
+              {categories.map((cat) => {
+                const selected = activeSpecialty === cat.name;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setActiveSpecialty(cat.name)}
+                    className={`specialty-card ${selected ? 'specialty-card--active' : ''}`}
+                  >
+                    <span className="specialty-card__icon">
+                      <MaterialIcon name={cat.icon} className="text-[22px]" />
+                    </span>
+                    <span className="min-w-0 flex-1 text-left">
+                      <span className="block truncate font-label text-label-lg">{cat.name}</span>
+                      <span className="mt-1 block font-body text-body-md text-on-surface/60">
+                        {cat.doctorCount} doctors
+                      </span>
+                    </span>
+                    <MaterialIcon name="arrow_forward" className="specialty-card__arrow text-[18px]" />
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>
 
         {/* Doctor Grid Section */}
-        <section className="max-w-[1200px] mx-auto px-4 md:px-6 py-8 md:py-12 flex flex-col gap-6">
+        <section id="doctor-listings" className="scroll-mt-28 max-w-[1200px] mx-auto px-4 md:px-6 py-8 md:py-12 flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
