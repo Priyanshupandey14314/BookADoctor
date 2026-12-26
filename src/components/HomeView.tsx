@@ -343,15 +343,15 @@ export function HomeView({
         <section className="hero-banner overflow-hidden">
           <div className="hero-banner__inner max-w-[1200px] mx-auto px-4 md:px-6">
             <div className="hero-banner__copy">
-              <span className="hero-enter hero-enter--one inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 font-label text-label-sm text-white/90 backdrop-blur">
-                <MaterialIcon name="verified_user" className="text-[16px] text-emerald-300" />
+              <span className="hero-enter hero-enter--one inline-flex w-fit items-center gap-2 rounded-full border border-sky-border bg-white/70 px-3 py-1.5 font-label text-label-sm text-sky-action backdrop-blur">
+                <MaterialIcon name="verified_user" className="text-[16px] text-emerald-700" />
                 Trusted care, close to home
               </span>
-              <h1 className="hero-enter hero-enter--two mt-5 max-w-2xl font-headline text-[36px] leading-[1.08] tracking-[-1.2px] text-white sm:text-[46px] md:text-[56px]">
+              <h1 className="hero-enter hero-enter--two mt-5 max-w-2xl font-headline text-[36px] leading-[1.08] tracking-[-1.2px] text-slate-900 sm:text-[46px] md:text-[56px]">
                 The right doctor.
-                <span className="block text-emerald-300">Right around the corner.</span>
+                <span className="block text-emerald-800">Right around the corner.</span>
               </h1>
-              <p className="hero-enter hero-enter--three mt-4 max-w-xl font-body text-body-md leading-7 text-slate-200 md:text-body-lg">
+              <p className="hero-enter hero-enter--three mt-4 max-w-xl font-body text-body-md leading-7 text-slate-700 md:text-body-lg">
                 Find verified specialists, see consultation fees upfront, and book a time that works for you.
               </p>
               <div className="hero-enter hero-enter--four mt-7 flex flex-wrap items-center gap-4">
@@ -365,28 +365,28 @@ export function HomeView({
                       block: 'start',
                     })
                   }
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-emerald-300 px-6 font-label text-label-lg text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-emerald-300 px-6 font-label text-label-lg text-slate-950 transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700"
                 >
                   Find a doctor
                   <MaterialIcon name="arrow_downward" className="text-[18px]" />
                 </button>
-                <span className="inline-flex items-center gap-2 font-body text-body-md text-white/80">
-                  <MaterialIcon name="schedule" className="text-[18px] text-emerald-300" />
+                <span className="inline-flex items-center gap-2 font-body text-body-md text-slate-700">
+                  <MaterialIcon name="schedule" className="text-[18px] text-emerald-700" />
                   Appointments in minutes
                 </span>
               </div>
-              <div className="hero-enter hero-enter--four mt-8 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-5">
+              <div className="hero-enter hero-enter--four mt-8 flex flex-wrap gap-x-7 gap-y-3 border-t border-slate-900/15 pt-5">
                 <div>
-                  <p className="font-headline text-title-md text-white">Verified</p>
-                  <p className="font-body text-body-md text-slate-300">local specialists</p>
+                  <p className="font-headline text-title-md text-slate-900">Verified</p>
+                  <p className="font-body text-body-md text-slate-600">local specialists</p>
                 </div>
                 <div>
-                  <p className="font-headline text-title-md text-white">Upfront</p>
-                  <p className="font-body text-body-md text-slate-300">transparent fees</p>
+                  <p className="font-headline text-title-md text-slate-900">Upfront</p>
+                  <p className="font-body text-body-md text-slate-600">transparent fees</p>
                 </div>
                 <div>
-                  <p className="font-headline text-title-md text-white">Easy</p>
-                  <p className="font-body text-body-md text-slate-300">clinic bookings</p>
+                  <p className="font-headline text-title-md text-slate-900">Easy</p>
+                  <p className="font-body text-body-md text-slate-600">clinic bookings</p>
                 </div>
               </div>
             </div>
@@ -394,8 +394,8 @@ export function HomeView({
             <div className="hero-enter hero-enter--image hero-banner__visual" aria-label="Meet your local doctors">
               <div className="hero-banner__image-frame">
                 <SmartImage
-                  src={IMAGES.doctorAnanya}
-                  alt="Doctor ready to help you feel your best"
+                  src={IMAGES.bannerDoctor}
+                  alt="Doctor reviewing a patient's chart"
                   className="hero-banner__image"
                   fallbackIcon="person"
                 />
@@ -446,8 +446,14 @@ export function HomeView({
                 onClick={() => setActiveSpecialty('All')}
                 className={`specialty-card ${activeSpecialty === 'All' ? 'specialty-card--active' : ''}`}
               >
-                <span className="specialty-card__icon">
-                  <MaterialIcon name="apps" className="text-[22px]" />
+                <span className="relative h-14 w-14 shrink-0">
+                  <SmartImage
+                    src={doctors[0]?.photos[0]?.url || ''}
+                    alt="Doctor representing all specialties"
+                    className="h-full w-full rounded-xl object-cover"
+                    fallbackIcon="apps"
+                    showFallbackLabel={false}
+                  />
                 </span>
                 <span className="min-w-0 flex-1 text-left">
                   <span className="block truncate font-label text-label-lg">All specialties</span>
@@ -459,6 +465,7 @@ export function HomeView({
               </button>
               {categories.map((cat) => {
                 const selected = activeSpecialty === cat.name;
+                const specialtyDoctor = doctors.find((doctor) => doctor.specialty === cat.name);
                 return (
                   <button
                     key={cat.id}
@@ -467,8 +474,14 @@ export function HomeView({
                     onClick={() => setActiveSpecialty(cat.name)}
                     className={`specialty-card ${selected ? 'specialty-card--active' : ''}`}
                   >
-                    <span className="specialty-card__icon">
-                      <MaterialIcon name={cat.icon} className="text-[22px]" />
+                    <span className="relative h-14 w-14 shrink-0">
+                      <SmartImage
+                        src={specialtyDoctor?.photos[0]?.url || ''}
+                        alt={`${cat.name} specialist`}
+                        className="h-full w-full rounded-xl object-cover"
+                        fallbackIcon={cat.icon}
+                        showFallbackLabel={false}
+                      />
                     </span>
                     <span className="min-w-0 flex-1 text-left">
                       <span className="block truncate font-label text-label-lg">{cat.name}</span>
@@ -496,16 +509,39 @@ export function HomeView({
                 {filteredDoctors.length === 1 ? '' : 's'} available for clinic visits
               </p>
             </div>
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded bg-sky-tint text-sky-action font-label text-label-lg hover:bg-sky-border transition-colors cursor-pointer"
-              >
-                <MaterialIcon name="close" className="text-[18px]" />
-                <span>Clear filters</span>
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="relative flex min-h-[44px] min-w-[220px] items-center gap-2 rounded-md border border-sky-border bg-surface px-3 text-sky-action shadow-[0_2px_8px_rgba(14,165,233,0.06)] focus-within:border-sky-primary focus-within:ring-2 focus-within:ring-sky-tint">
+                <MaterialIcon name="filter_list" className="text-[20px] shrink-0" />
+                <span className="sr-only">Filter doctors by specialty</span>
+                <select
+                  value={activeSpecialty}
+                  onChange={(event) => setActiveSpecialty(event.target.value)}
+                  aria-label="Filter doctors by specialty"
+                  className="min-w-0 flex-1 appearance-none bg-transparent pr-6 font-label text-label-lg text-on-surface focus:outline-none"
+                >
+                  <option value="All">All Specialties</option>
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.name}>
+                      {category.name}
+                    </option>
+                  ))}
+                </select>
+                <MaterialIcon
+                  name="expand_more"
+                  className="pointer-events-none absolute right-3 text-[18px] text-on-surface/70"
+                />
+              </label>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded bg-sky-tint text-sky-action font-label text-label-lg hover:bg-sky-border transition-colors cursor-pointer"
+                >
+                  <MaterialIcon name="close" className="text-[18px]" />
+                  <span>Clear filters</span>
+                </button>
+              )}
+            </div>
           </div>
 
           {filteredDoctors.length > 0 ? (

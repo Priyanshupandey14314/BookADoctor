@@ -10,28 +10,22 @@ import type {
   SubAdmin,
   UserProfile,
 } from '../types';
+import bannerDoctor from '../assets/js.jpeg';
+import doctorPortraitOne from '../assets/doc1.png';
+import doctorPortraitTwo from '../assets/doc2.jpeg';
 
 export const IMAGES = {
-  doctorAnanya:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDefHBL9sXwSoFkE3P-VTRzVEm2l1ECdetsrmtxSVys5fEwIWGOM2OBqo7hTmyy5_0GtK7ruQxhV_NAgPEonA6DpEbGiWonwF_BAC7_uaQFCcPAt1GtjvB1HIESeOWkjMBoOzwB8kh9A9KYQlFgejEMgs2-DPVQd9ewqb13p5YfaizM8SWFg60IknyWQafTjqOqJKDq9VTEagnGrleWcReketH4zYSzeelz82Sq1MZr5T8ea-AMQQ',
-  doctorRohan:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAablSD1-lZtf2lqNdJqIw8D4ASeBMznLqnZiAMp-rEZPPHJK4Xa2CZFWccMQFyd-HSJryBgr25HWhgEY7TQuOCb-TY9F2j_TWOj0M7paTmqrykP_a7QWIAGQUpBUFNIWRQngAsydGcDx7Rseo0Wf_dU2meqynjcSrkZFWpccPmCo86kCWUZay8Q6e1glSwSd8Rkvr4Vmydf7nuytolwV85EMOR3nKBOE4rwdxGjlyeoLTtG84v',
-  doctorMeera:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDFSjk5d2oLLtDbATc5Guy4N-98WrmTqyBtgwePuztIJeijQmjSiqZSpBvMeWCSevmWgeFd0g66TbtLvuvItzjPPkrLYXdWeMdFRncwW-jeX_cajEhZ_l_TM4QlADWPext6wXHY7sBwiBjbKC6Y_snuy4woTxh6O2n9SSpv6nRc_ndVxx2k4eH3C68CQOwEtRRr9hoJ3VpnZNreVuQ6u60r72s7BLad0EP5ZwThvRBcbeFbgYZh',
-  doctorVikram:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB_m-8iFs7tG6zW9DqGw3ykLsk2QGZTvlQmiCWNLjaJu5ECpSS_Ib231oIOGEf5EeGXxhzG4LvbyMn3FyvwXJTcpV7kVECQd31kZl8NIoYPhGPEDBFg4dnym0M6-5__YlJCoZCdbmonh8EFhas-T2YuuLUhzZWBhJmfahdeOr13N2518yG1kyVco0IdaDUSyzCZWED5svxfMxDpoU6WrZZvYpXLl1aebrGAypPONY6j-La28KFe',
-  doctorPriya:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBW5TF60bMMvMvgqorQApCNLoevwlvqx0B_LYSBfr2-WUTm_Snjo3M1-wtRbF337KsvzIWoqOXsPPdumLNGX6i9v51oCgJzfbrYSC60T2XoqdK4-vYL0LgTZBlMegRfj0dKgfGu69UijsVD6mRdS3-LpqlaNhB625dSd9iaptkmXCpaLETnpRLsypbpWEn2j5PRF5jyNpFrHvSTAOEvIZP1nBoKb-p3SIy8cjgEwEJvlWfR43Hn',
-  doctorArjun:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAV3nFuNc0EuBUEITY5wcf2z88K98jZAWbWLCQhz78sF0HfiTXVTffGbdoc8DxR8FsxfqL4Rjba8zueR54amDBF-xEhlC6SwUpoUIBh79KR1fg0S7dAS6E2xDq02k1mzbU0NynCSIUOYakxkU72E0qGJkZYx8SeR2iAn5gmufcMxpSY2Fx4uusjv-teFK_TjBM5Ie_YyUUQfmYNoNIKrl8c5v4AOq868je4a6HkVXNp4bhQzIqL',
-  doctorKabir:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDmFZet9xMtB_3LKTZVLWGnH9dBNpQajtQLOBHzrVqsqZPVFBce7wHUgNlp86XNbgfSVgwREgZHgiVU91GywHwsmLn2rHy45mS0otWi5y7g-vK-pjX3D_TjNUXY_8Cg0zlR0Eii6PdA5mFm6c6ijTyadhCMuVoPPpc7dR99nEPEEtHvVX9QfjbXVJobVj6bdWvavRj15aKiBleCchcUjaHAVBQ8gHMz07GbqIlQb74z8EAymkLn',
-  clinicReception:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB_F_8PxSy-rORBm2dO7sUyjfwi7Hm_W-AeYavxbUs2tSrXhrIlkDIQhlJA7mzY0ahhQGT1cRCEDzdP55FsVMyb5vgC6GN3Hp9ksqFiVW1OKTUeQF4iT8jkabxwKF9c6QDwMFNQoMwQWlozWZ0e5L7sOmSfR7ogzdA92kBSzyZizC-mPB5fciTmMTat898xlhH2W8BIUvvA2c6cN4bvYCMtjr_tK6Tgjr8BRAokHGmSylDAJJWz8nrdaw',
-  clinicConsultation:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDdYQ5_eQCbHow93FwY2RDn8vv-fFNVNsNvrjFnYtcXg26kHwABT8XhtjTQQSrnELbkrhhBbanq1kNtCZF88WJPVUfUBs2a7-Iq1oD9LOaSbjExefkMwdwJiC9UXbkVv2ySAhJB38Wzw4qODU7moM86WrWslhGEV0vouyAlxJm-kFm-vyYFTYTy9k5AYZJU9X6xDbJmQWK26rm-q2pcyj0SRq6S08QSJOOLqmHdfc17-9KJio7tmytVgFndh3g',
-  clinicEquipment:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBrSra_RSkSZMZHwt7UmwOvlXFQ8vvSxBimBlUURMuIIemgSxqkRvKne9RWI4mQZ2JbGQv4y25K5g6tI_-TXMGnTE_V8mK5Hf9gFWhsHxMrrDsA1j0pEWR3RqnLvIaWqCc_G07T8JqctgaJmVXrmIAVOFS_0JiJAobc4ZEUmVioia-dgD_5fjq6eJUuGUG3HxXOQOuGwydAoyDwiIAmV1xPeHE3ADjTX_5HjT4pZzVk7rLgP8-zuJhSM6U',
+  bannerDoctor,
+  doctorAnanya: doctorPortraitTwo,
+  doctorRohan: doctorPortraitOne,
+  doctorMeera: doctorPortraitTwo,
+  doctorVikram: doctorPortraitTwo,
+  doctorPriya: doctorPortraitTwo,
+  doctorArjun: doctorPortraitOne,
+  doctorKabir: doctorPortraitOne,
+  clinicReception: bannerDoctor,
+  clinicConsultation: doctorPortraitTwo,
+  clinicEquipment: doctorPortraitOne,
 };
 
 export const INITIAL_FEE_SETTINGS: FeeSettings = {

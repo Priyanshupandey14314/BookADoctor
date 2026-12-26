@@ -95,10 +95,10 @@ html {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: white;
+  color: #0f172a;
   background:
-    radial-gradient(ellipse at 80% 20%, rgb(20 184 166 / 20%), transparent 38%),
-    linear-gradient(118deg, #102a43 0%, #123c52 58%, #0d4c55 100%);
+    radial-gradient(ellipse at 80% 20%, rgb(14 165 233 / 14%), transparent 38%),
+    linear-gradient(118deg, #e0f2fe 0%, #ecfdf5 58%, #d1fae5 100%);
 }
 
 .hero-banner::before {
@@ -108,9 +108,9 @@ html {
   bottom: -24rem;
   width: 42rem;
   height: 42rem;
-  border: 1px solid rgb(255 255 255 / 9%);
+  border: 1px solid rgb(15 118 110 / 12%);
   border-radius: 50%;
-  box-shadow: 0 0 0 3rem rgb(255 255 255 / 2%), 0 0 0 7rem rgb(255 255 255 / 2%);
+  box-shadow: 0 0 0 3rem rgb(15 118 110 / 3%), 0 0 0 7rem rgb(15 118 110 / 3%);
   content: "";
 }
 
@@ -142,10 +142,10 @@ html {
   width: min(100%, 390px);
   height: 430px;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 25%);
+  border: 1px solid rgb(255 255 255 / 70%);
   border-radius: 48% 48% 28px 28px;
   background: linear-gradient(145deg, #d9f3eb, #96c8c5);
-  box-shadow: 0 24px 70px rgb(3 16 29 / 32%);
+  box-shadow: 0 24px 70px rgb(15 23 42 / 18%);
 }
 
 .hero-banner__image-frame::after {
@@ -189,10 +189,10 @@ html {
   height: 3.5rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgb(255 255 255 / 25%);
+  border: 1px solid rgb(14 116 144 / 16%);
   border-radius: 50%;
-  background: rgb(255 255 255 / 12%);
-  color: #a7f3d0;
+  background: rgb(255 255 255 / 72%);
+  color: #047857;
   backdrop-filter: blur(8px);
 }
 

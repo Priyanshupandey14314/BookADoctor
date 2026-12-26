@@ -6,6 +6,7 @@ interface SmartImageProps {
   alt: string;
   className?: string;
   fallbackIcon?: string;
+  showFallbackLabel?: boolean;
 }
 
 export function SmartImage({
@@ -13,6 +14,7 @@ export function SmartImage({
   alt,
   className = '',
   fallbackIcon = 'medical_services',
+  showFallbackLabel = true,
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -23,10 +25,15 @@ export function SmartImage({
         role="img"
         aria-label={alt}
       >
-        <MaterialIcon name={fallbackIcon} className="text-[32px] text-sky-primary mb-1" />
-        <span className="text-label-sm font-label text-on-surface/70 px-2 text-center truncate max-w-full">
-          {alt}
-        </span>
+        <MaterialIcon
+          name={fallbackIcon}
+          className={`text-[32px] text-sky-primary ${showFallbackLabel ? 'mb-1' : ''}`}
+        />
+        {showFallbackLabel && (
+          <span className="text-label-sm font-label text-on-surface/70 px-2 text-center truncate max-w-full">
+            {alt}
+          </span>
+        )}
       </div>
     );
   }
